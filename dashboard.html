@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="img/Frame 9.png" />
+    <title>Dashboard | SysGuard Consultoría</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+    />
+  </head>
+  <body class="bg-dark text-light">
+    <div class="container-fluid">
+      <div class="row min-vh-100">
+        <!--===================================--
+            MENÚ LATERAL (SIDEBAR) - ocupa 2 columnas 
+        =======================================-->
+        <nav
+          class="col-md-2 bg-black border-end border-secondary p-3 d-flex flex-column"
+        >
+          <!--Logo-->
+          <a
+            href="#"
+            class="text-info text-decoration-none fs-4 fw-bold mb-5 mt-2 text-center"
+          >
+            <i class="bi bi-shield-lock"></i> SysGuard
+          </a>
+
+          <!-- Enlaces de Navegación-->
+          <ul class="nav flex-column mb-auto">
+            <li class="nav-item mb-2">
+              <a
+                href="dashboard.html"
+                class="nav-link text-white bg-dark rounded"
+              >
+                <i class="bi bi-house-door me-2"></i> Panel Principal
+              </a>
+            </li>
+            <li class="nav-item mb-2">
+              <a href="maquinas.html" class="nav-link text-white-50 hover-info">
+                <i class="bi bi-pc-display me-2"></i> Máquinas Virtuales
+              </a>
+            </li>
+            <li class="nav-item mb-2">
+              <a href="roles.html" class="nav-link text-white-50 hover-info">
+                <i class="bi bi-database-lock me-2"></i> Roles PostgreSQL
+              </a>
+            </li>
+            <li class="nav-item mb-2">
+              <a
+                href="configuracion.html"
+                class="nav-link text-white-50 hover-info"
+              >
+                <i class="bi bi-gear me-2"></i> Configuración
+              </a>
+            </li>
+          </ul>
+
+          <hr class="border-secondary" />
+
+          <!-- Botón de Salida-->
+          <button
+            id="btn-cerrar-sesion"
+            class="btn btn-outline-danger btn-sm mt-2 w-100"
+          >
+            <i class="bi bi-box-arrow-left"></i> Cerrar Sesión
+          </button>
+        </nav>
+
+        <!-- ======================================== 
+             CONTENIDO PRINCIPAL - Ocupa 10 columnas
+             ========================================-->
+        <main class="col-md-10 p-5 bg-dark">
+          <!-- Cabecera y Bienvenida -->
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 id="mensaje-bienvenida" class="fw-bold m-0">
+              Cargando panel...
+            </h2>
+            
+            <button
+              class="btn btn-info fw-bold"
+              data-bs-toggle="modal"
+              data-bs-target="#modalSO"
+            >
+              Sistema Operativo
+            </button>
+          </div>
+          <hr class="border-secondary mb-5" />
+
+          <!-- TARJETAS DE MÉTRICAS -->
+          <div class="row g-4">
+            <!-- Tarjeta 1: Servidores -->
+            <div class="col-md-4">
+              <div class="card bg-black border-secondary h-100 shadow">
+                <div class="card-body">
+                  <h6 class="text-white-50 text-uppercase mb-3">VMs Activas</h6>
+                  <h2 class="text-light m-0">
+                    <i class="bi bi-server text-success me-2"></i>4 / 4
+                  </h2>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tarjeta 2: Roles de Base de Datos -->
+            <div class="col-md-4">
+              <div class="card bg-black border-secondary h-100 shadow">
+                <div class="card-body">
+                  <h6 class="text-white-50 text-uppercase mb-3">
+                    Privilegios Asignados
+                  </h6>
+                  <h2 class="text-light m-0">
+                    <i class="bi bi-person-badge text-info me-2"></i> 12 Roles
+                  </h2>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tarjeta 3: Alertas -->
+            <div class="col-md-4">
+              <div class="card bg-black border-secondary h-100 shadow">
+                <div class="card-body">
+                  <h6 class="text-white-50 text-uppercase mb-3">
+                    Alertas de Seguridad
+                  </h6>
+                  <h2 class="text-light m-0">
+                    <i class="bi bi-exclamation-triangle text-warning me-2"></i>
+                    0 Críticas
+                  </h2>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- MODAL DE SISTEMA OPERATIVO -->
+    <div
+      class="modal fade"
+      id="modalSO"
+      tabindex="-1"
+      aria-labelledby="modalSOLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div
+          class="modal-content text-light"
+          style="background-color: #1a1d20; border: 1px solid #0dcaf0"
+        >
+          <div class="modal-header border-secondary">
+            <h5 class="modal-title text-info" id="modalSOLabel">
+              <i class="bi bi-hdd-network"></i> Despliegue de Sistema Operativo
+            </h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form id="form-so">
+              <label class="form-label">Seleccione la imagen de base:</label>
+              <select
+                class="form-select bg-dark text-light border-secondary mb-3"
+              >
+                <option value="ubuntu">Ubuntu Server 22.04 LTS</option>
+                <option value="Kali">Kali Linux (Auditoria)</option>
+                <option value="windows">Windows Server 2022</option>
+              </select>
+
+              <label class="form-label">Asignación de Memoria RAM:</label>
+              <input
+                type="range"
+                class="form-range"
+                min="2"
+                max="16"
+                step="2"
+                id="ramSlider"
+                oninput="
+                  document.getElementById('ramValue').innerText =
+                    this.value + ' GB'
+                "
+              />
+              <div class="text-end text-info fw-bold" id="ramValue">8 GB</div>
+            </form>
+          </div>
+          <div class="modal-footer border-secondary">
+            <button
+              type="button"
+              class="btn btn-outline-light"
+              data-bs-dismiss="modal"
+            >
+              Cancelar
+            </button>
+            <button
+              type="button"
+              class="btn btn-info"
+              data-bs-dismiss="modal"
+              onclick="alert('Iniciando despliegue seguro del sistema...')"
+            >
+              Inicializar SO
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Leemos el nombre guardado en la memoria del navegador
+      const nombreUsuario = localStorage.getItem("usuarioActivo");
+      const tituloBienvenida = document.getElementById("mensaje-bienvenida");
+
+      // Si hay un nombre, lo mostramos. Si por algún error no hay, ponemos un genérico.
+      if (nombreUsuario) {
+        tituloBienvenida.innerHTML = `Panel de Control, <span class="text-info">${nombreUsuario}</span>`;
+      } else {
+        tituloBienvenida.textContent = "Panel de Control";
+      }
+
+      // Limpiamos la memoria al cerrar sesión
+      document
+        .getElementById("btn-cerrar-sesion")
+        .addEventListener("click", function () {
+          localStorage.removeItem("usuarioActivo");
+          window.location.href = "login.html"; // Lo enviamos al login al salir
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

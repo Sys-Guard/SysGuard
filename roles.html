@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="img/Frame 9.png" />
+    <title>Roles PostgreSQL | SysGuard Consultoría</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+    />
+  </head>
+  <body class="bg-dark text-light">
+    <div class="container-fluid">
+      <div class="row min-vh-100">
+        <!-- MENÚ LATERAL -->
+        <nav
+          class="col-md-2 bg-black border-end border-secondary p-3 d-flex flex-column"
+        >
+          <a
+            href="dashboard.html"
+            class="text-info text-decoration-none fs-4 fw-bold mb-5 mt-2 text-center"
+          >
+            <i class="bi bi-shield-lock"></i> SysGuard
+          </a>
+
+          <ul class="nav flex-column mb-auto">
+            <li class="nav-item mb-2">
+              <a
+                href="dashboard.html"
+                class="nav-link text-white-50 hover-info"
+              >
+                <i class="bi bi-house-door me-2"></i> Panel Principal
+              </a>
+            </li>
+
+            <li class="nav-item mb-2">
+              <a href="maquinas.html" class="nav-link text-white-50 hover-info">
+                <i class="bi bi-pc-display me-2"></i> Máquinas Virtuales
+              </a>
+            </li>
+
+            <li class="nav-item mb-2">
+              <a href="#" class="nav-link text-white bg-dark rounded">
+                <i class="bi bi-database-lock me-2"></i> Roles PostgreSQL
+              </a>
+            </li>
+
+            <li class="nav-item mb-2">
+              <a
+                href="configuracion.html"
+                class="nav-link text-white-50 hover-info"
+              >
+                <i class="bi bi-gear me-2"></i> Configuración
+              </a>
+            </li>
+          </ul>
+          <hr class="border-secondary" />
+          <button
+            id="btn-cerrar-sesion-roles"
+            class="btn btn-outline-danger btn-sm mt-2 w-100"
+          >
+            <i class="bi bi-box-arrow-left"></i> Cerrar Sesión
+          </button>
+        </nav>
+
+        <!-- CONTENIDO PRINCIPAL: TABLA DE ROLES -->
+        <main class="col-md-10 p-5 bg-dark">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold m-0">
+              <i class="bi bi-database-lock text-info me-2"></i>Gestión de Roles
+              y Privilegios
+            </h2>
+            <button
+              class="btn btn-info fw-bold"
+              data-bs-toggle="modal"
+              data-bs-target="#modalNuevoRol"
+            >
+              <i class="bi bi-plus-lg"></i> Nuevo Rol
+            </button>
+          </div>
+          <hr class="border-secondary mb-4" />
+
+          <!-- Contenedor de la tabla -->
+          <div class="table-responsive shadow-lg rounded">
+            <table
+              class="table table-dark table-hover table-bordered border-secondary align-middle m-0"
+            >
+              <thead class="table-active border-secondary text-info">
+                <tr>
+                  <th scope="col">Nombre del Rol</th>
+                  <th scope="col">Estado de Contraseña</th>
+                  <th scope="col">Privilegios de la Tabla</th>
+                  <th scope="col" class="text-center">Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Fila 1 -->
+                <tr>
+                  <td class="fw-bold text-white">rol_admin</td>
+                  <td><span class="badge bg-success">Actualizada</span></td>
+                  <td>GRANT SELECT, INSERT</td>
+                  <td class="text-center">
+                    <button
+                      class="btn btn-outline-info"
+                      data-bs-toggle="modal"
+                      data-bs-target="#modalEditar"
+                      data-rol="rol_admin"
+                    >
+                      <i class="bi bi-pencil"></i>
+                    </button>
+
+                    <button
+                      class="btn btn-outline-danger"
+                      data-bs-toggle="modal"
+                      data-bs-target="#modalEliminar"
+                    >
+                      <i class="bi bi-trash"></i>
+                    </button>
+                  </td>
+                </tr>
+                <!-- Fila 2 -->
+                <tr>
+                  <td class="fw-bold text-white">rol_read</td>
+                  <td>
+                    <span class="badge bg-warning text-dark">Pendiente</span>
+                  </td>
+                  <td>GRANT ALL PRIVILEGES</td>
+                  <td class="text-center">
+                    <button
+                      class="btn btn-outline-info"
+                      data-bs-toggle="modal"
+                      data-bs-target="#modalEditar"
+                      data-rol="rol_read"
+                    >
+                      <i class="bi bi-pencil"></i>
+                    </button>
+
+                    <button
+                      class="btn btn-outline-danger"
+                      data-bs-toggle="modal"
+                      data-bs-target="#modalEliminar"
+                    >
+                      <i class="bi bi-trash"></i>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </main>
+      </div>
+    </div>
+
+     <!-- =====================================
+        MODAL: NUEVO ROL POSTGRESQL
+        ===================================-->
+    <div class="modal fade" id="modalNuevoRol" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div
+          class="modal-content bg-dark text-light border-secondary shadow-lg"
+        >
+          <div class="modal-header border-secondary">
+            <h5 class="modal-title text-info fw-bold">
+              <i class="bi bi-person-plus me-2"></i>Crear Nuevo Rol
+            </h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+
+          <!-- 1. Envolvemos TODO en el form y movemos la alerta y el cierre aquí -->
+          <form
+            onsubmit="
+              alert('Rol guardado correctamente.');
+              bootstrap.Modal.getInstance(this.closest('.modal')).hide();
+              return false;
+            "
+          >
+            <div class="modal-body">
+              <!-- Nombre del Rol -->
+              <div class="mb-3">
+                <label class="form-label text-white-50"
+                  >Nombre del Rol (Código exacto)</label
+                >
+                <input
+                  type="text"
+                  class="form-control bg-black text-white border-secondary"
+                  placeholder="Ej: rol_auditor"
+                  required
+                />
+              </div>
+
+              <!-- Contraseña -->
+              <div class="mb-4">
+                <label class="form-label text-white-50"
+                  >Contraseña de Acceso</label
+                >
+                <input
+                  type="password"
+                  class="form-control bg-black text-white border-secondary"
+                  placeholder="*********"
+                  required
+                />
+              </div>
+
+              <!-- Privilegios (Simulando la clausula WITH y GRANT) -->
+              <p class="form-label text-white-50 mb-2">
+                Asignación de Privilegios
+              </p>
+
+              <div class="form-check mb-2">
+                <input
+                  class="form-check-input bg-dark border-secondary"
+                  type="checkbox"
+                  id="checkLogin"
+                  checked
+                />
+                <label class="form-check-label" for="checkLogin">
+                  Permitir conexión (WITH LOGIN)
+                </label>
+              </div>
+
+              <div class="form-check mb-2">
+                <input
+                  class="form-check-input bg-dark border-secondary"
+                  type="checkbox"
+                  id="checkSelect"
+                />
+                <label class="form-check-label" for="checkSelect">
+                  Lectura de Tablas (GRANT SELECT)
+                </label>
+              </div>
+
+              <div class="form-check">
+                <input
+                  class="form-check-input bg-dark border-danger"
+                  type="checkbox"
+                  id="checkSuper"
+                />
+                <label class="form-check-label text-danger" for="checkSuper">
+                  Permisos de Superusuario (WITH SUPERUSER)
+                </label>
+              </div>
+            </div>
+
+            <div class="modal-footer border-secondary">
+              <button
+                type="button"
+                class="btn btn-outline-light"
+                data-bs-dismiss="modal"
+              >
+                Cancelar
+              </button>
+              
+              <button type="submit" class="btn btn-info fw-bold">
+                Guardar Rol
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL DE ACCIONES DE ROLES -->
+    <!-- Modal Confirmar Eliminación-->
+    <div class="modal fade" id="modalEliminar" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content bg-dark border-danger text-light">
+          <div class="modal-header border-secondary">
+            <h5 class="modal-title text-danger">
+              <i class="bi bi-exclamation-triangle"></i> ¿Confirmar eliminación?
+            </h5>
+          </div>
+          <div class="modal-body">
+            <p>
+              Estás a punto de revocar los privilegios del rol seleccionado.
+              Esta acción no se puede deshacer.
+            </p>
+          </div>
+          <div class="modal-footer border-secondary">
+            <button
+              type="button"
+              class="btn btn-outline-light"
+              data-bs-dismiss="modal"
+            >
+              Cancelar
+            </button>
+            <button
+              type="button"
+              class="btn btn-danger"
+              data-bs-dismiss="modal"
+              onclick="alert('Rol eliminado con éxito')"
+            >
+              Confirmar y Eliminar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--Modal Editar Rol -->
+    <div class="modal fade" id="modalEditar" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content bg-dark border-info text-light">
+          <div class="modal-header border-secondary">
+            <h5 class="modal-title text-info">Editar Privilegios</h5>
+          </div>
+          <div class="modal-body">
+            <form>
+              <div class="mb-3">
+                <label class="form-label text-white-50">Nombre del Rol</label>
+                <input
+                  type="text"
+                  id="inputNombreRol"
+                  class="form-control bg-black text-light border-secondary"
+                  readonly
+                />
+              </div>
+              <div class="mb-3">
+                <label class="form-label text-white-50"
+                  >Asignar Privilegios</label
+                >
+                <select
+                  class="form-select bg-black text-light border-secondary"
+                >
+                  <option>GRANT SELECT, INSERT</option>
+                  <option>GRANT ALL PRIVILEGES</option>
+                  <option>GRANT UPDATE</option>
+                </select>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer border-secondary">
+            <button
+              type="button"
+              class="btn btn-outline-light"
+              data-bs-dismiss="modal"
+            >
+              Cancelar
+            </button>
+            <button
+              type="button"
+              class="btn btn-info"
+              data-bs-dismiss="modal"
+              onclick="alert('Cambios Guardados')"
+            >
+              Guardar Cambios
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document
+        .getElementById("btn-cerrar-sesion-roles")
+        .addEventListener("click", function () {
+          localStorage.removeItem("usuarioActivo");
+          window.location.href = "login.html";
+        });
+
+      // --- Lógica dinámica para el Modal de Editar Roles ---
+      const modalEditar = document.getElementById("modalEditar");
+
+      if (modalEditar) {
+        modalEditar.addEventListener("show.bs.modal", (event) => {
+          // 1. Capturamos el botón exacto que recibió el clic
+          const boton = event.relatedTarget;
+
+          // 2. Extraemos el nombre del rol guardado en el atributo data-rol
+          const nombreDelRol = boton.getAttribute("data-rol");
+
+          // 3. Buscamos el campo de texto dentro del modal
+          const inputNombre = modalEditar.querySelector("#inputNombreRol");
+
+          // 4. Inyectamos el nombre del rol en el campo de texto
+          inputNombre.value = nombreDelRol;
+        });
+      }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

@@ -1,0 +1,227 @@
+html {
+    scroll-behavior: smooth;
+}
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+.btn-info {
+    background-color: #0dcaf0;
+    color: #000;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(13, 202, 240, 0.2);
+}
+.btn-info:hover {
+    background-color: #0bb5d8;
+    color: #fff;
+    box-shadow: 0 0 20px rgba(13, 202, 240, 0.6);
+    transform: translateY(-2px);
+}
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px  rgba(0, 0, 0, 0.5);
+    border-color: #0dcaf0 !important;
+}
+
+
+/* --- CORRECCIÓN DE NAVEGACIÓN Y SOLAPAMIENTO --- */
+.nav-link {
+    position: relative;
+    transition: color 0.3s ease;
+    display: block !important;
+    padding: 0.5rem 1rem !important;
+    z-index: 10;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: #0dcaf0 !important;
+}
+
+/* Evitamos que el efecto visual "robe" el clic del mouse */
+.nav-link::after {
+    pointer-events: none;
+}
+
+
+
+@media (min-width: 992px) {
+    .nav-link::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: 0;
+        left: 50%;
+        background-color: #0dcaf0;
+        transition: all 0.3s ease-in-out;
+        transform: translateX(-50%);
+    }
+    .nav-link:hover::after, .nav-link.active::after {
+        width: 80%;
+    }
+}
+
+
+.form-control:focus {
+    background-color: #1a1d20;
+    color: #fff;
+    border-color: #0dcaf0;
+    box-shadow: 0 0 10px rgba(13, 202, 240, 0.4);
+    outline: 0;
+}
+.icono-servicio {
+    transition: transform 0.4s ease;
+}
+.card:hover .icono-servicio {
+    transform: scale(1.15);
+}
+
+/* --- Efecto de fondo animado para el hero -- */
+.hero-sysguard {
+    background-color: #121416;
+
+    background-image: 
+        linear-gradient(rgba(18, 20, 22, 0.9), rgba(18, 20, 22, 0.9)),
+        url('img/imagen_placa.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    overflow: hidden;
+}
+/* -- Dibujamos la cuadricula cibernética */
+.hero-sysguard::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    /* Linea de color Cyan con mucha transparencia */
+    background-image: 
+    linear-gradient(rgba(13, 202, 240, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(13, 202, 240, 0.07) 1px, transparent 1px);
+    background-size: 40px 40px;
+    z-index: 1;
+    /*Animación de desplazamiento continuo*/
+    animation: moverRed 15s linear infinite;
+}
+/*Creamos el fotograma clave de la animación */
+@keyframes moverRed {
+    0% {
+        transform: translate(0, 0);
+    }
+    100% {
+        transform: translate(40px, 40px);
+    }
+}
+/* Elevación extra para confirmar interactividad al usuario */
+.card:hover {
+    transform: translateY(-15px) !important;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.7) !important;
+}
+/* -- Efecto de marca de agua en las tarjetas -- */
+.tarjeta-sysguard {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+.tarjeta-sysguard::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    width: 150px;
+    height: 150px;
+    background-image: url('img/Frame 9.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0.05;
+    z-index: -1;
+    transition: all 0.4 ease;
+}
+.tarjeta-sysguard:hover::after {
+    transform: scale(1.1) rotate(-10deg);
+    opacity: 0.08;
+}
+/* JAVASCRIPT */
+#pantalla-contrasena {
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+#pantalla-contrasena:hover {
+    box-shadow: inset 0 0 10px rgba(13, 202, 240, 0.1);
+}
+/*-- ESTILOS DEL LOGIN --*/
+
+/* Gradiente tecnológico  para el panel izquierdo */
+.panel-izquierdo-login {
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    background-size: 400% 400%;
+    animation: gradienteAnimado 15s ease infinite;
+}
+
+/* Animación sutil de los colores de fondo izquierdo */ 
+@keyframes gradienteAnimado {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Fondo un poco mas oscuro para contrastar con el panel izquierdo */ 
+.panel-derecho-login {
+    background-color: #121416;
+}
+
+/*========================================================== */
+/* --- Corrección de contraste para inputs oscuros --- */
+.bg-black::placeholder {
+    color: rgba(255, 255, 255, 0.5) !important; /* Blanco con 50% de transparencia */
+    opacity: 1; /* Fuerza al navegador a no difuminarlo de más */
+}
+
+/* --- FONDO PROFESIONAL PARA LA PÁGINA DE REGISTRO --- */ 
+body.registro-page {
+    background-color: #050914; /* Un todo mas profundo que el fondo del login */
+
+    /* Degradado radial para dar profundidad */
+    background: radial-gradient(circle at center, #112840 0%, #050914 80%);
+
+    /* Asegura que el fondo cubra todo */
+   display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+}
+/* --- Barra de navegación fija con efecto cristal (Tu favorita) --- */
+.navbar-sysguard {
+    background-color: rgba(17, 40, 64, 0.85); 
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px); 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); 
+    transition: all 0.3s ease-in-out;
+}
+
+
+/* ==========================================================
+   ESTILOS EXCLUSIVOS PARA LA PÁGINA DE CONFIGURACIÓN
+   (Añadidos al final para proteger el código superior)
+========================================================== */
+
+.tarjeta-config {
+    border-left: 4px solid #0dcaf0 !important;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.tarjeta-config:hover {
+    background-color: #16191c !important; /* Un gris un poco más claro que el negro */
+    border-left: 6px solid #0bb5d8 !important;
+}
+
+/* Ajuste sutil para los selectores oscuros */
+.tarjeta-config .form-select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%230dcaf0' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}

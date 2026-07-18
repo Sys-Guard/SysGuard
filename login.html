@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="img/Frame 9.png" />
+    <title>Acceso SysGuard | Portal de Usuarios</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+    />
+  </head>
+  <body class="bg-dark text-light overflow-hidden">
+    <div class="container-fluid p-0">
+      <div class="row g-0 vh-100">
+        <div
+          class="col-lg-6 d-none d-lg-flex flex-column justify-content-center align-items-center panel-izquierdo-login position-relative p-0"
+        >
+          <img
+            src="img/imagen_hardware.jpg"
+            class="position-absolute top-0 start-0 w-100 h-100 z-0"
+            style="object-fit: cover"
+            alt="SysGuard Infraestructura"
+          />
+
+          <div
+            class="position-absolute top-0 start-0 w-100 h-100 bg dark opacity-75 z-1"
+          ></div>
+          <div class="z-2 text-center p-5 w-75">
+            <h2 class="text-info fw-bold mb-3">
+              <i class="bi bi-shield-lock me-2"></i> SysGuard
+            </h2>
+            <h1 class="lead text-light fs-4">
+              Portal de Acceso Seguro a la Infraestructura.
+            </h1>
+            <hr class="border-info opacity-50 mt-4" />
+          </div>
+
+          <div
+            class="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-75 z-1"
+          ></div>
+        </div>
+
+        <div
+          class="col-lg-6 d-flex align-items-center justify-content-center panel-derecho-login"
+        >
+          <div class="w-100" style="max-width: 400px; padding: 20px">
+            <div class="text-center mb-5">
+              <h2 class="fw-bold">Bienvenido de nuevo</h2>
+              <p class="text-white-50">
+                Ingrese sus credenciales para continuar
+              </p>
+            </div>
+
+            <form id="form-login">
+              <div class="mb-4">
+                <label for="emailInput" class="form-label text-info"
+                  >Correo Electrónico</label
+                >
+                <div class="input-group">
+                  <span
+                    class="input-group-text bg-dark border-secondary text-info"
+                    ><i class="bi bi-envelope"></i
+                  ></span>
+                  <input
+                    type="email"
+                    class="form-control bg-dark text-light border-secondary"
+                    id="emailInput"
+                    placeholder="usuario@sysguard.com"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <label for="passwordInput" class="form-label text-info"
+                  >Contraseña</label
+                >
+                <div class="input-group">
+                  <span
+                    class="input-group-text bg-dark border-secondary text-info"
+                    ><i class="bi bi-key"></i
+                  ></span>
+                  <input
+                    type="password"
+                    class="form-control bg-dark text-light border-secondary"
+                    id="passwordInput"
+                    placeholder="........"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div
+                class="d-flex justify-content-between align-items-center mb-4"
+              >
+                <div class="form-check">
+                  <input
+                    class="form-check-input bg-dark border-secondary"
+                    type="checkbox"
+                    id="recordarme"
+                  />
+                  <label
+                    class="form-check-label text-white-50 text-sm"
+                    for="recordarme"
+                  >
+                    Recordarme
+                  </label>
+                </div>
+                <a href="#" class="text-info text-decoration-none text-sm"
+                  >¿Olvidaste tu contraseña?</a
+                >
+              </div>
+              <button
+                type="button"
+                id="btn-ingresar"
+                class="btn btn-info w-100 fw-bold py-2 mb-3"
+              >
+                Acceder al Panel
+              </button>
+
+              <div class="text-center bg-transparent mt-4">
+                <p class="text-white-50">
+                  ¿No tiene una cuenta?
+                  <a
+                    href="registro.html"
+                    class="text-info text-decoration-none fw-bold"
+                    >Regístrese aquí</a
+                  >
+                </p>
+                <a
+                  href="index.html"
+                  class="text-white-50 text-decoration-none text-sm"
+                  ><i class="bi bi-arrow-left"></i> Volver al Inicio</a
+                >
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
